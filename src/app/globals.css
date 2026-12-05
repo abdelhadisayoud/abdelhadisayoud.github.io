@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-inter), ui-sans-serif, sans-serif;
+
+  /* Light theme */
+  --color-paper: #fafaf8;
+  --color-card: #ffffff;
+  --color-shot: #f1eff6;
+  --color-ink: #17152b;
+  --color-ink-soft: #2e2b45;
+  --color-muted: #615c78;
+  --color-line: #e6e3ee;
+  --color-line-strong: #d6d2e2;
+  --color-accent: #b9501f;
+
+  /* Dark theme */
+  --color-paper-dark: #16142a;
+  --color-card-dark: #1e1b36;
+  --color-shot-dark: #24204a;
+  --color-ink-dark: #eeebf8;
+  --color-ink-soft-dark: #dcd8ec;
+  --color-muted-dark: #a29cbf;
+  --color-line-dark: rgb(238 235 248 / 0.1);
+  --color-line-strong-dark: rgb(238 235 248 / 0.18);
+  --color-accent-dark: #ffb98f;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper text-ink antialiased dark:bg-paper-dark dark:text-ink-dark;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+  }
+  ::selection {
+    @apply bg-accent text-white dark:bg-accent-dark dark:text-paper-dark;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent dark:outline-accent-dark;
+  }
+  [id] {
+    scroll-margin-top: 5.5rem;
+  }
+}
+
+/* Small spaced capitals for section labels */
+@utility eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Scroll reveal: only once JS has run (html.js) and only if motion is fine */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .js .reveal.in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Toolbox orbit: rings spin, each logo spins back the same amount so it stays upright.
+   Sizes use container units, so the whole orbit scales with its width. */
+.orbit {
+  container-type: inline-size;
+  aspect-ratio: 1;
+  /* The spinning rings' boxes stick out past the circle; keep them from widening the page */
+  overflow: clip;
+}
+.orbit-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--color-line);
+}
+.dark .orbit-ring {
+  border-color: var(--color-line-dark);
+}
+.orbit-arm {
+  position: absolute;
+  inset: 0;
+}
+.orbit-slot {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  translate: -50% -50%;
+}
+.orbit-planet {
+  display: grid;
+  place-items: center;
+  width: clamp(36px, 11.8cqw, 54px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-card);
+  color: var(--color-ink);
+  border: 1px solid var(--color-line-strong);
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, scale 0.2s;
+}
+.dark .orbit-planet {
+  background: var(--color-card-dark);
+  color: var(--color-ink-dark);
+  border-color: var(--color-line-strong-dark);
+}
+.orbit-planet:hover,
+.dark .orbit-planet:hover {
+  background: var(--brand);
+  color: var(--on-brand);
+  border-color: transparent;
+  scale: 1.12;
+}
+.orbit-planet svg {
+  width: 46%;
+  height: 46%;
+}
+.orbit-badge {
+  display: grid;
+  place-items: center;
+  width: 48%;
+  aspect-ratio: 1;
+  border: 1.6px solid currentColor;
+  border-radius: 25%;
+  font-size: clamp(7px, 2cqw, 9px);
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes orbit-spin {
+    to { rotate: 360deg; }
+  }
+  .orbit-ring { animation: orbit-spin var(--t) linear infinite var(--dir); }
+  .orbit-planet { animation: orbit-spin var(--t) linear infinite var(--counter); }
+  .orbit:hover .orbit-ring,
+  .orbit:hover .orbit-planet { animation-play-state: paused; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

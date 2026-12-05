@@ -1,0 +1,48 @@
+# Portfolio
+
+My personal site: projects as case studies, experience, skills and contact.
+
+Built with Next.js and Tailwind CSS, exported as plain static files. No server, no database.
+
+## Edit the content
+
+All text lives in three files:
+
+- `src/content/site.ts`: name, headline, "At a glance" box, about, links, experience, skills, education, certifications
+- `src/content/projects.ts`: the case studies (each one also gets a card under "Selected work")
+- `src/content/work.ts`: work shown without a case study, such as internal projects
+
+Other things to know:
+
+- **CV:** put the PDF at `public/Abdelhadi-Sayoud-CV.pdf`. The "Download CV" button appears once the file exists.
+- **Certifications:** add items to `certifications` in `site.ts`. They appear in the Experience list; nothing shows while the list is empty.
+- **Walkthrough videos:** set `video` on a project to a YouTube or Loom link. Until then the page shows a placeholder.
+- **Screenshots:** go in `public/screenshots/<project>/` (1440×900, WebP). A screenshot listed in `projects.ts` whose file is missing is skipped.
+
+## Run locally
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # static site in out/
+```
+
+## Deploy
+
+### Option A: a VPS with Coolify
+
+1. Push this repo to GitHub.
+2. In Coolify: **+ New → Application → (private) GitHub repository**, pick `portfolio`, branch `main`.
+3. Build pack: **Dockerfile**. Port: **80**.
+4. Domain: set it (e.g. `https://yourdomain.com`). Point the domain's A record at the VPS IP.
+5. Deploy. Every push to `main` rebuilds the site.
+
+The Dockerfile builds the site with Node, then serves the `out/` folder with nginx.
+
+### Option B: Vercel (free tier)
+
+1. Import the GitHub repo on vercel.com.
+2. Keep the detected Next.js settings and deploy.
+3. Add the domain under **Settings → Domains**.
+
+After either option, set `url` in `src/content/site.ts` to the final domain so link previews work.
