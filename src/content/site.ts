@@ -30,9 +30,8 @@ export const site = {
   // Put your CV in /public with this exact name. The "Download CV" button
   // only shows up once the file exists.
   cvFile: "Abdelhadi-Sayoud-CV.pdf",
-  // TODO(you): set this to the final domain once deployed, e.g. "https://abdelhadi.dev".
-  // Used for link previews (Open Graph). Leave empty until then.
-  url: "",
+  // The site's address, used for link previews (Open Graph).
+  url: "https://abdelhadisayoud.github.io",
   // Shows the "Available for freelance work" badge in the hero. Set to false when you're fully booked.
   available: true,
   timeZone: "Africa/Algiers",

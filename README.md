@@ -29,7 +29,15 @@ npm run build    # static site in out/
 
 ## Deploy
 
-### Option A: a VPS with Coolify
+### GitHub Pages (current)
+
+The site is published at https://abdelhadisayoud.github.io. Every push to `main` builds it and publishes it with the workflow in `.github/workflows/deploy.yml`.
+
+One-time setup on github.com: the repo is named `abdelhadisayoud.github.io`, and under **Settings → Pages → Source** "GitHub Actions" is selected.
+
+To use your own domain later: add it under **Settings → Pages → Custom domain**, point the domain's DNS at GitHub, then update `url` in `src/content/site.ts`.
+
+### Other option: a VPS with Coolify
 
 1. Push this repo to GitHub.
 2. In Coolify: **+ New → Application → (private) GitHub repository**, pick `portfolio`, branch `main`.
@@ -39,10 +47,10 @@ npm run build    # static site in out/
 
 The Dockerfile builds the site with Node, then serves the `out/` folder with nginx.
 
-### Option B: Vercel (free tier)
+### Other option: Vercel (free tier)
 
 1. Import the GitHub repo on vercel.com.
 2. Keep the detected Next.js settings and deploy.
 3. Add the domain under **Settings → Domains**.
 
-After either option, set `url` in `src/content/site.ts` to the final domain so link previews work.
+If you move hosts, set `url` in `src/content/site.ts` to the new address so link previews work.
