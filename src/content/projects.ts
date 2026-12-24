@@ -17,6 +17,8 @@ export type Project = {
   process: { title: string; body: string }[];
   stack: string[];
   screenshots: Screenshot[];
+  // The screenshot shown on the home page folder (one of the srcs above).
+  cover: string;
   links: { label: string; href: string }[];
   // YouTube or Loom link to the walkthrough. Leave null until it's recorded:
   // the page then shows a "coming soon" slot instead of the player.
@@ -93,6 +95,7 @@ export const projects: Project[] = [
       { src: "/screenshots/elaila-crafts/product.webp", alt: "Elaila Crafts product page where several designs can be ordered at once", caption: "Product page: pick one or more designs, with live stock" },
       { src: "/screenshots/elaila-crafts/checkout.webp", alt: "Elaila Crafts checkout with wilaya, commune, home or stop-desk delivery and cash on delivery", caption: "Checkout: wilaya and commune, home or stop-desk price, cash on delivery" },
     ],
+    cover: "/screenshots/elaila-crafts/checkout.webp",
     links: [{ label: "Visit the store", href: "https://elailacrafts.store" }],
     video: null, // TODO(you): YouTube or Loom link to the walkthrough
   },
@@ -155,6 +158,7 @@ export const projects: Project[] = [
       { src: "/screenshots/autochats/rules.webp", alt: "AutoChats dashboard listing keyword rules", caption: "Rules, checked top to bottom (demo data, dry-run mode)" },
       { src: "/screenshots/autochats/tester.webp", alt: "AutoChats tester matching an Arabic comment to the price rule", caption: "Tester: the Arabic comment \"شحال السعر؟\" matches the keyword سعر" },
     ],
+    cover: "/screenshots/autochats/editor.webp",
     links: [], // TODO(you): add the live URL if you want it public, e.g. { label: "Live app", href: "https://..." }
     video: null, // TODO(you): YouTube or Loom link to the walkthrough
   },

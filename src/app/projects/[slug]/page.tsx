@@ -30,7 +30,7 @@ function Part({ n, title, children }: { n: string; title: string; children: Reac
     <section className="grid gap-6 border-t border-line py-16 lg:grid-cols-[300px_1fr] lg:gap-12 dark:border-line-dark">
       <h2 className="flex items-baseline gap-3 lg:flex-col lg:gap-1.5">
         <span className="eyebrow text-accent dark:text-accent-dark">{n}</span>
-        <span className="text-[28px] font-semibold tracking-[-0.03em] sm:text-[32px]">{title}</span>
+        <span className="text-[28px] font-extrabold tracking-[-0.03em] sm:text-[32px]">{title}</span>
       </h2>
       <Reveal className="min-w-0">{children}</Reveal>
     </section>
@@ -46,15 +46,15 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const next = projects[(projects.indexOf(p) + 1) % projects.length];
 
   return (
-    <article>
+    <article className="mx-auto w-full max-w-[1180px] px-5 sm:px-9">
       <header className="pb-12 pt-12 sm:pt-16">
-        <Link href="/#work" className={`text-[15px] hover:text-ink dark:hover:text-ink-dark ${muted}`}>
+        <Link href="/#portfolio" className={`text-[15px] font-semibold hover:text-ink dark:hover:text-ink-dark ${muted}`}>
           ← All work
         </Link>
         <p className="eyebrow mt-10 text-accent dark:text-accent-dark">
           Case study · {p.kind} · {p.year}
         </p>
-        <h1 className="mt-3 text-[44px] font-semibold leading-[1.04] tracking-[-0.035em] sm:text-[64px]">{p.title}</h1>
+        <h1 className="mt-3 text-[44px] font-extrabold leading-[1.04] tracking-[-0.04em] sm:text-[64px]">{p.title}</h1>
         <p className={`mt-5 max-w-[720px] text-lg leading-relaxed sm:text-[19px] ${muted}`}>{p.summary}</p>
         {p.links.length > 0 && (
           <div className="mt-8 flex flex-wrap gap-3">
@@ -104,7 +104,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <li key={s.title} className="grid gap-1 border-t border-line py-5 first:border-t-0 first:pt-0 sm:grid-cols-[48px_1fr] sm:gap-4 dark:border-line-dark">
               <span className={`pt-0.5 text-sm font-semibold ${muted}`}>{String(k + 1).padStart(2, "0")}</span>
               <div>
-                <h3 className="text-[19px] font-semibold tracking-[-0.015em]">{s.title}</h3>
+                <h3 className="text-[19px] font-bold tracking-[-0.015em]">{s.title}</h3>
                 <p className={`mt-1.5 text-[15.5px] leading-[1.65] ${muted}`}>{s.body}</p>
               </div>
             </li>
@@ -115,7 +115,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       <Part n="04" title="Stack, screens & links">
         <ul className="flex flex-wrap gap-1.5">
           {p.stack.map((s) => (
-            <li key={s} className={`rounded-md border border-line px-2.5 py-1 text-[13.5px] dark:border-line-dark ${muted}`}>
+            <li key={s} className={`rounded-full border border-line bg-card px-3 py-1 text-[13.5px] dark:border-line-dark dark:bg-card-dark ${muted}`}>
               {s}
             </li>
           ))}
@@ -169,11 +169,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       {next && next.slug !== p.slug && (
         <Link
           href={`/projects/${next.slug}/`}
-          className="group mb-6 flex items-center justify-between gap-6 rounded-[18px] border border-line bg-card px-7 py-8 transition-colors hover:border-line-strong sm:px-9 dark:border-line-dark dark:bg-card-dark dark:hover:border-line-strong-dark"
+          className="group mb-6 flex items-center justify-between gap-6 rounded-[26px] border border-line bg-card px-7 py-8 transition-colors hover:border-line-strong sm:px-9 dark:border-line-dark dark:bg-card-dark dark:hover:border-line-strong-dark"
         >
           <span>
             <span className={`block text-[13px] ${muted}`}>Next case study</span>
-            <span className="mt-1.5 block font-display text-[28px] font-semibold tracking-[-0.025em] sm:text-[32px]">{next.title}</span>
+            <span className="mt-1.5 block font-display text-[28px] font-extrabold tracking-[-0.03em] sm:text-[32px]">{next.title}</span>
           </span>
           <ArrowIcon className="size-6 shrink-0 transition-transform group-hover:translate-x-1" />
         </Link>

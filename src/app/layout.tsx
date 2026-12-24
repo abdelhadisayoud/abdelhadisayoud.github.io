@@ -1,27 +1,28 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Inter } from "next/font/google";
+import { Caveat, Plus_Jakarta_Sans } from "next/font/google";
 import { site } from "@/content/site";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
 
-const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage" });
-const sans = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const sans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta" });
+const script = Caveat({ subsets: ["latin"], weight: "700", variable: "--font-caveat" });
 
-const description = `${site.role} in ${site.location}. ${site.pitch}`;
+const title = `${site.name} · ${site.role}`;
+const description = `${site.role} in ${site.location}. ${site.pitch.text} ${site.pitch.handwritten}`;
 
 export const metadata: Metadata = {
-  ...(site.url ? { metadataBase: new URL(site.url) } : {}),
-  title: { default: `${site.name} · ${site.role}`, template: `%s · ${site.name}` },
+  metadataBase: new URL(site.url),
+  title: { default: title, template: `%s · ${site.name}` },
   description,
   authors: [{ name: site.name }],
-  openGraph: { type: "website", title: `${site.name} · ${site.role}`, description, siteName: site.name },
+  openGraph: { type: "website", title, description, siteName: site.name },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fafaf8" },
-    { media: "(prefers-color-scheme: dark)", color: "#16142a" },
+    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1220" },
   ],
 };
 
@@ -30,16 +31,16 @@ const themeScript = `document.documentElement.classList.add("js");try{var t=loca
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${display.variable} ${sans.variable}`}>
+    <html lang="en" data-pal={site.palette} suppressHydrationWarning className={`${sans.variable} ${script.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="flex min-h-dvh flex-col overflow-x-clip font-sans">
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-card focus:text-ink focus:px-3 focus:py-2">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-card focus:px-3 focus:py-2 focus:text-ink">
           Skip to content
         </a>
         <SiteHeader />
-        <main id="main" className="mx-auto w-full max-w-[1180px] flex-1 px-5 sm:px-8">
+        <main id="main" className="flex-1">
           {children}
         </main>
         <SiteFooter />

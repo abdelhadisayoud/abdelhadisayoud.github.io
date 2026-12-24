@@ -1,6 +1,6 @@
 # Portfolio
 
-My personal site: projects as case studies, experience, skills and contact.
+My personal site: my path, services, projects as case studies, and contact.
 
 Built with Next.js and Tailwind CSS, exported as plain static files. No server, no database.
 
@@ -8,14 +8,14 @@ Built with Next.js and Tailwind CSS, exported as plain static files. No server, 
 
 All text lives in three files:
 
-- `src/content/site.ts`: name, headline, "At a glance" box, about, links, experience, skills, education, certifications
-- `src/content/projects.ts`: the case studies (each one also gets a card under "Selected work")
+- `src/content/site.ts`: name, headline, photo, colour palette, links, work, studies (with thesis projects), certifications, services, tools
+- `src/content/projects.ts`: the case studies (each one also gets a folder under "Selected Work")
 - `src/content/work.ts`: work shown without a case study, such as internal projects
 
 Other things to know:
 
-- **CV:** put the PDF at `public/Abdelhadi-Sayoud-CV.pdf`. The "Download CV" button appears once the file exists.
-- **Certifications:** add items to `certifications` in `site.ts`. They appear in the Experience list; nothing shows while the list is empty.
+- **Colours:** change `palette` in `site.ts`. The options (blue + slate with amber handwriting, blue + amber, indigo + amber, teal + coral, and more) are defined at the top of `src/app/globals.css`.
+- **Certifications:** add items to `certifications` in `site.ts`. They appear under Studies; nothing shows while the list is empty.
 - **Walkthrough videos:** set `video` on a project to a YouTube or Loom link. Until then the page shows a placeholder.
 - **Screenshots:** go in `public/screenshots/<project>/` (1440×900, WebP). A screenshot listed in `projects.ts` whose file is missing is skipped.
 

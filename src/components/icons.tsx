@@ -48,3 +48,60 @@ export function ExternalIcon({ className = "size-[15px]" }: P) {
     </svg>
   );
 }
+
+const line = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" } as const;
+
+export function ServiceIcon({ name }: { name: "web" | "mobile" | "store" | "chat" }) {
+  return (
+    <svg viewBox="0 0 24 24" {...line} aria-hidden>
+      {name === "web" && (
+        <>
+          <rect x="3" y="4" width="18" height="13" rx="2" />
+          <path d="M3 8h18M8 21h8M12 17v4M7 12h4M7 14.5h7" />
+        </>
+      )}
+      {name === "mobile" && (
+        <>
+          <rect x="7" y="2" width="10" height="20" rx="2.5" />
+          <path d="M11 18h2" />
+        </>
+      )}
+      {name === "store" && <path d="M4 7h16l-1.5 11a2 2 0 0 1-2 1.7H7.5a2 2 0 0 1-2-1.7zM9 7V6a3 3 0 0 1 6 0v1" />}
+      {name === "chat" && <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12zM8.5 12h.01M12 12h.01M15.5 12h.01" />}
+    </svg>
+  );
+}
+
+export function BriefcaseIcon() {
+  return (
+    <svg viewBox="0 0 24 24" {...line} strokeWidth={2} aria-hidden>
+      <rect x="3" y="7" width="18" height="13" rx="2" />
+      <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18" />
+    </svg>
+  );
+}
+
+export function CapIcon() {
+  return (
+    <svg viewBox="0 0 24 24" {...line} strokeWidth={2} aria-hidden>
+      <path d="M12 4 2 9l10 5 10-5zM6 11v5c0 2 12 2 12 0v-5M22 9v6" />
+    </svg>
+  );
+}
+
+export function LockIcon() {
+  return (
+    <svg width="56" height="56" viewBox="0 0 24 24" {...line} aria-hidden>
+      <rect x="4" y="10" width="16" height="11" rx="2" />
+      <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+    </svg>
+  );
+}
+
+export function MenuIcon({ open }: { open: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" {...line} strokeWidth={2} aria-hidden>
+      {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+    </svg>
+  );
+}
